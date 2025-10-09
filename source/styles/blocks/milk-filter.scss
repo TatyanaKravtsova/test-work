@@ -1,0 +1,112 @@
+.milk-filter__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.milk-filter__item {
+  display: flex;
+  align-items: center;
+}
+
+.milk-filter__label {
+  font-size: 16px;
+  line-height: 24px;
+  color: $dark;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.milk-filter__item input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid $middle-dark;
+  border-radius: 50%;
+  position: relative;
+  outline: none;
+  margin: 0 10px 0 0;
+  background: $light;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.milk-filter__item input[type="radio"]:checked {
+  border-color: $primary;
+}
+
+/* Кастомный кружок для выбранного radio */
+.milk-filter__item input[type="radio"]:checked::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  background: $primary;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Состояние disabled */
+.milk-filter__item input[type="radio"]:disabled {
+  border-color: $middle-dark-light;
+  background: $middle-dark-lightest;
+  cursor: not-allowed;
+}
+
+.milk-filter__item input[type="radio"]:disabled:checked::after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  background: $middle-dark-light;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.milk-filter__item input[type="radio"]:hover, .milk-filter__item input[type="radio"]:focus {
+  border-color: $primary;
+}
+
+.milk-filter__item input[type="radio"]:not(:checked):hover::after,
+.milk-filter__item input[type="radio"]:not(:checked):focus::after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  background: $primary-opacity; /* цвет для hover-состояния */
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.milk-filter__item input[type="radio"]:disabled:checked::before {
+  display: none;
+}
+
+.milk-filter__item input[type="radio"]:disabled:hover,
+.milk-filter__item input[type="radio"]:disabled:focus {
+  border-color: $middle-dark-light;
+}
+
+.milk-filter__item input[type="radio"]:disabled:hover::after,
+.milk-filter__item input[type="radio"]:disabled:focus::after {
+  background: $middle-dark-light;
+}
+
+.milk-filter__item input[type="radio"]:disabled + .milk-filter__label {
+  color: $middle-dark;
+  cursor: not-allowed;
+}

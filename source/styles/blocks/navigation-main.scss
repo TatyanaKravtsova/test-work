@@ -1,0 +1,91 @@
+.navigation-main {
+  font-family: $font;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  color: $dark;
+  list-style: none;
+  text-transform: uppercase;
+  margin: 0;
+  padding: 0;
+
+  @media (min-width: $tablet) {
+    margin-right: auto;
+  }
+
+  &__list {
+    height: auto;
+    list-style: none;
+    display: flex;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+
+    @media (max-width: 767) {
+      flex-direction: column;
+      gap: 0;
+      }
+
+    @media (min-width: $desktop) {
+      gap: 20px;
+    }
+  }
+
+  &__item {
+    padding: 0;
+    align-items: center;
+
+    @media (max-width: 767px) {
+      border-bottom: 1px solid $secondary;
+    }
+  }
+
+  &__item:first-child {
+    @media (max-width: 767px) {
+      border-top: 1px solid $secondary;
+    }
+  }
+
+  &__link {
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    color: $dark;
+    display: flex;
+    align-items: center;
+    padding: 32px 20px 30px 20px;
+
+    @media (max-width: 767px) {
+      padding: 20px 110px 21px;
+      font-size: 12px;
+      line-height: 16px;
+      display: inline-block;
+      text-align: center;
+    }
+
+    @media (min-width: $tablet) {
+      padding: 32px 22px 30px 20px;
+    }
+
+    &:hover,
+    &:focus {
+      color: $primary;
+    }
+    &:active {
+      color: $primary;
+      background-color: $secondary;
+    }
+  }
+}
+
+.navigation-main__link--active {
+  color: $primary;
+  display: inline-block;
+  box-shadow: inset 0 -2px 0 $primary;
+
+  @media (max-width: 767px) {
+    box-shadow: none;
+    color: $dark;
+  }
+}

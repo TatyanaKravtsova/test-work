@@ -1,0 +1,29 @@
+.map {
+  min-width: 320px;
+  width: 100vw;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.map__wrapper {
+  width: 100%;
+}
+
+.map__image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+
+  @media (max-width: 767px) {
+    min-height: 420px;
+  }
+
+  @media (min-width: 768px) {
+    min-height: 480px;
+  }
+
+  @media (min-width: 1440px) {
+    min-height: 540px;
+  }
+}

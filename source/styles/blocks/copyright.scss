@@ -1,0 +1,49 @@
+.copyright {
+  min-width: 280px;
+  display: flex;
+  padding: 20px 0 0 0;
+  justify-content: center;
+
+  @media (min-width: $tablet) {
+    padding: 10px 0 0 0;
+  }
+
+  @media (min-width: $desktop) {
+    padding: 0 0 0 577px;
+  }
+}
+
+.copyright__link {
+  font-size: 12px;
+  line-height: 16px;
+  text-decoration: none;
+  padding: 0;
+  color: $middle-dark;
+  display: flex;
+  gap: 4px;
+
+  &:hover .copyright__icon,
+  &:focus .copyright__icon{
+    color: $primary;
+  }
+
+  &:active .copyright__icon{
+    color: $primary-darker;
+  }
+}
+
+.copyright__icon {
+  width: 12px;
+  height: 16px;
+
+  display: inline-block;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: currentColor;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+
+  mask-image: url("../../images/logo-academy.svg");
+}

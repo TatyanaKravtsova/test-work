@@ -1,0 +1,147 @@
+.pagination {
+  margin-top: 320px;
+  max-width: 1440px;
+  margin: 0 auto;
+
+  @media (min-width: $desktop) {
+    grid-column: 2;
+    grid-row: 4;
+    // по макету, если нужен отступ от карточек
+  }
+}
+
+.pagination__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-top: 40px;
+
+  @media (min-width: $tablet) {
+    padding-top: 68px;
+    justify-content: flex-end;
+  }
+  @media (min-width: $desktop) {
+    padding-top: 58px;
+    padding-left: 610px;
+  }
+}
+
+.pagination__button {
+  font-family: $font;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: $primary;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 4px;
+  background-color: $light;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: all 0.3s ease;
+
+  &:hover,
+  &:focus {
+    color: $light;
+    background-color: $primary-light;
+
+    &.pagination__button--prew {
+      background-image: url('data:image/svg+xml;utf8,<svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.80847 -5.20835e-08L6 1.23899L2.38306 5L6 8.76101L4.80847 10L-2.18557e-07 5L4.80847 -5.20835e-08Z" fill="white"/></svg>');
+    }
+
+    &.pagination__button--next {
+      background-image: url('data:image/svg+xml;utf8,<svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.19153 -5.20835e-08L5.41581e-08 1.23899L3.61694 5L3.82956e-07 8.76101L1.19153 10L6 5L1.19153 -5.20835e-08Z" fill="white"/></svg>');
+    }
+  }
+
+  &:active {
+    color: $light;
+    background-color: $primary-darker;
+
+    &.pagination__button--prew {
+      background-image: url('data:image/svg+xml;utf8,<svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.80847 -5.20835e-08L6 1.23899L2.38306 5L6 8.76101L4.80847 10L-2.18557e-07 5L4.80847 -5.20835e-08Z" fill="white"/></svg>');
+    }
+
+    &.pagination__button--next {
+      background-image: url('data:image/svg+xml;utf8,<svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.19153 -5.20835e-08L5.41581e-08 1.23899L3.61694 5L3.82956e-07 8.76101L1.19153 10L6 5L1.19153 -5.20835e-08Z" fill="white"/></svg>');
+    }
+  }
+
+  &:disabled {
+    color: $light;
+    background-color: $middle-dark-light;
+
+    &.pagination__button--prew {
+      background-image: url('data:image/svg+xml;utf8,<svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.80847 -5.20835e-08L6 1.23899L2.38306 5L6 8.76101L4.80847 10L-2.18557e-07 5L4.80847 -5.20835e-08Z" fill="white"/></svg>');
+    }
+
+    &.pagination__button--next {
+      background-image: url('data:image/svg+xml;utf8,<svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.19153 -5.20835e-08L5.41581e-08 1.23899L3.61694 5L3.82956e-07 8.76101L1.19153 10L6 5L1.19153 -5.20835e-08Z" fill="white"/></svg>');
+    }
+  }
+
+  &--prew {
+    background-image: url('data:image/svg+xml;utf8,<svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.80847 -5.20835e-08L6 1.23899L2.38306 5L6 8.76101L4.80847 10L-2.18557e-07 5L4.80847 -5.20835e-08Z" fill="%237859CF"/></svg>');
+    background-size: 6px 10px;
+  }
+
+  &--next {
+    background-image: url('data:image/svg+xml;utf8,<svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.19153 -5.20835e-08L5.41581e-08 1.23899L3.61694 5L3.82956e-07 8.76101L1.19153 10L6 5L1.19153 -5.20835e-08Z" fill="%237859CF"/></svg>');
+    background-size: 6px 10px;
+  }
+
+  &--current {
+    background-color: $middle-dark-lightest;
+    font-weight: 600;
+    color: $dark;
+
+    &:hover,
+    &:focus {
+      color: $dark; // Сохраняем цвет текста для текущей страницы
+      background-color: $middle-dark-lightest; // Сохраняем фон
+    }
+  }
+
+  @media (min-width: $tablet) {
+    &--prew {
+      background-image: none;
+      width: 91px;
+
+      .pagination__item-text {
+        display: inline;
+      }
+
+      &:hover,
+      &:focus {
+        background-image: none;
+      }
+    }
+
+    &--next {
+      background-image: none;
+      width: 104px;
+
+      .pagination__item-text {
+        display: inline;
+      }
+
+      &:hover,
+      &:focus {
+        background-image: none;
+      }
+    }
+  }
+}
+.pagination__item-text {
+  display: none;
+  @media (min-width: $tablet) {
+    display: inline; // Показываем текст на планшетах
+  }
+}

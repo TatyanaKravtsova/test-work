@@ -1,0 +1,140 @@
+.advantages {
+  min-width: 320px;
+  max-width: 1440px;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 20px 60px 20px;
+
+  @media (min-width: $tablet) {
+    padding: 38px 30px 99px;
+
+  }
+
+  @media (min-width: $desktop) {
+    padding: 101px 40px 117px;
+  }
+}
+
+
+.advantages__subtitle {
+  font-size: 24px;
+  line-height: 36px;
+  font-weight: 700;
+  color: $dark;
+  margin: 0;
+  padding-bottom: 36px;
+  text-align: center;
+
+  @media (min-width: $tablet) {
+    font-size: 42px;
+  line-height: 64px;
+  padding-bottom: 50px;
+  }
+  @media (min-width: $desktop) {
+    padding-bottom: 69px;
+  }
+}
+
+.advantages__list {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+  padding: 0;
+  margin: 0;
+  flex-direction: column;
+  width: 100%;
+  text-align: center;
+    @media (min-width: $tablet) {
+      flex-direction: row;
+      flex-wrap: wrap;
+      row-gap: 40px;
+      column-gap: 30px;
+    }
+
+
+  @media (min-width: $desktop) {
+    column-gap: 29px;
+  }
+}
+
+.advantages__item {
+    @media (min-width: $tablet) {
+      text-align: left;
+      width: 339px;
+      display: grid;
+      grid-template-columns: 52px auto; // 2 колонки на планшете
+      row-gap: 50px;
+      column-gap: 21px;
+    }
+    @media (min-width: $desktop) {
+      width: 318px;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      row-gap: 9px;
+
+    }
+}
+
+.advantages__item-title {
+  font-size: 18px;
+  line-height: 32px;
+  font-weight: 700;
+  margin: 0;
+  padding: 10px 0 4px 0;
+
+  @media (min-width: $tablet) {
+    font-size: 24px;
+  line-height: 36px;
+  padding: 10px 0 10px 0;
+  }
+}
+
+.advantages__description {
+  font-size: 14px;
+  line-height: 20px;
+  margin: 0;
+  padding: 0;
+
+   @media (min-width: $tablet) {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+.advantages__icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &::before {
+    width: 52px;
+    height: 56px;
+    content: "";
+    display: block;
+
+    @media (min-width: $tablet) {
+    margin-top: 12px;
+    margin-left: 1px;
+  }
+  }
+
+  &--speed::before {
+    background-image: url("../../images/speed.svg");
+  }
+
+  &--fit::before {
+    background-image: url("../../images/fit.svg");
+  }
+
+  &--energy::before {
+    background-image: url("../../images/energy.svg");
+  }
+
+  &--eco::before {
+    background-image: url("../../images/ecology.svg");
+  }
+}

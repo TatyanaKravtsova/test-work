@@ -1,0 +1,115 @@
+
+/* Базовый список и элементы */
+.country-filter__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.country-filter__item {
+  display: flex;
+  align-items: center;
+}
+.country-filter__label {
+  font-size: 16px;
+  line-height: 24px;
+  color: $dark;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+/* Toggle Switch */
+.country-filter__switch {
+  display: none;
+}
+
+.country-filter__label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding-left: 50px;
+  font-size: 16px;
+  color: #333;
+  transition: color 0.15s;
+}
+
+/* Овал переключателя */
+.country-filter__label::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 42px;
+  height: 24px;
+  background: $middle-dark;
+  border: 2px solid $middle-dark;
+  border-radius: 12px;
+  transform: translateY(-50%);
+  transition: background 0.25s, border-color 0.25s;
+}
+
+/* Кружок */
+.country-filter__label::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background: $light;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  transform: translateY(-50%);
+  transition: left 0.25s, background 0.25s;
+}
+
+/* Активное состояние переключателя */
+.country-filter__switch:checked + .country-filter__label::before {
+  background: $primary;
+  border-color: $primary;
+}
+.country-filter__switch:checked + .country-filter__label::after {
+  left: 20px;
+  background: $light;
+}
+
+/* Disabled */
+.country-filter__switch:disabled + .country-filter__label {
+  color: $middle-dark;
+  cursor: not-allowed;
+}
+
+.country-filter__switch:disabled + .country-filter__label::before {
+  background: $middle-dark-light;
+  border-color: $middle-dark-light;
+}
+
+.country-filter__switch:disabled:checked + .country-filter__label::before {
+  background: $middle-dark-light;
+  border-color: $middle-dark-light;
+}
+.country-filter__switch:disabled:checked + .country-filter__label::after {
+  background: $middle-dark;
+}
+
+.country-filter__switch:hover + .country-filter__label::before,
+.country-filter__switch:focus + .country-filter__label::before {
+  border-color: $primary-light;
+  background: $primary-opacity;
+}
+
+.country-filter__switch:disabled:hover + .country-filter__label::before,
+.country-filter__switch:disabled:focus + .country-filter__label::before {
+  border-color: $middle-dark-light;
+  background: $middle-dark-light;
+}
+.country-filter__switch:disabled:hover + .country-filter__label::after,
+.country-filter__switch:disabled:focus + .country-filter__label::after {
+  background: $light;
+}

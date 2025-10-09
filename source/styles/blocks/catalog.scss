@@ -1,0 +1,172 @@
+.catalog {
+  margin: 0 auto;
+  background-color: $middle-dark-lightest;
+  min-width: 320px;
+}
+
+.catalog__wrapper {
+  min-width: 320px;
+  max-width: 1400px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 50px 20px 44px;
+
+  @media (min-width: $tablet) {
+    padding: 81px 20px 88px;
+  }
+
+  @media (min-width: $desktop) {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    // Три строки: заголовки, сортировка, контент
+    grid-template-rows: auto auto 1fr;
+    column-gap: 30px;
+    min-width: 1170px;
+    padding: 102px 20px 120px;// если нужен фиксированный min-width для desktop
+  }
+}
+
+.catalog__title {
+  @media (min-width: $desktop) {
+    grid-column: 1 / -1; // На всю ширину wrapper
+    grid-row: 1;
+    margin-bottom: 0;    // (регулируется паддингом)
+  }
+}
+
+.catalog__subtitle {
+  font-size: 24px;
+  line-height: 36px;
+  font-weight: 700;
+  margin: 0;
+  padding-bottom: 20px;
+
+  @media (min-width: $tablet) {
+    font-size: 42px;
+    line-height: 64px;
+  }
+
+  @media (min-width: $desktop) {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin-bottom: 0;
+    padding: 20px 0 40px;
+  }
+}
+
+.catalog__filters {
+@media (min-width: $desktop) {
+    grid-column: 1;
+    grid-row: 1/-1;
+    align-self: start;
+  }
+}
+
+.catalog__sort {
+  min-width: 280px;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  padding: 3px 0 20px;
+
+  @media (min-width: $tablet) {
+    justify-content: flex-end;
+    padding: 3px 0 36px;
+  }
+
+  @media (min-width: $desktop) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    /*justify-content: flex-start;*/
+    padding: 0 0 33px 1070px;
+    margin-bottom: 0;
+  }
+
+}
+
+.catalog__sort-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-left: 18px;
+}
+
+.catalog__sort-label {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: $dark;
+  margin: 0;
+  text-align: start;
+}
+
+/* сам select */
+.catalog__sort-select {
+  font-family: $font;
+  display: flex;
+  flex-wrap: wrap;
+  height: auto;
+  width: 155px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  color: $primary;
+  border: none;
+  background: $middle-dark-lightest;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 0 24px 0 3px;
+  transition: background 0.15s, box-shadow 0.15s;
+  box-shadow: none;
+}
+
+.catalog__sort-select:hover,
+.catalog__sort-select:focus {
+  background: $secondary;
+  outline: none;
+  border: none;
+}
+
+/* Кастомная стрелка */
+.catalog__sort-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 3px;
+  width: 16px;
+  height: 16px;
+  pointer-events: none; /* чтобы селект открывался при клике по стрелке! */
+  background: url('data:image/svg+xml;utf8,<svg width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 7l4 4 4-4" stroke="%237859CF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>') no-repeat center / contain;
+  transform: translateY(-50%) rotate(0deg);
+  transition: transform 0.15s;
+}
+
+/* поверот стрелки */
+.catalog__sort-wrapper.open::after {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.catalog__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+
+  @media (min-width: $tablet) {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  @media (min-width: $desktop) {
+    grid-column: 2;
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    align-items: start;
+  }
+}
