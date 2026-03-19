@@ -1,42 +1,51 @@
-/* в этот файл добавляет скрипты*/
-document.addEventListener('DOMContentLoaded', () => {
-  const menuButton = document.querySelector('.main-header__menu-button');
-  const nav = document.querySelector('.main-header__nav');
-  menuButton.addEventListener('click', () => {
-    nav.classList.toggle('main-header__nav--opened');
-    menuButton.classList.toggle('main-header__menu-button--opened');
-  });
-});
+const DESKTOP_SMALL_MAX = 1439;
+const desktopSmallMedia = window.matchMedia(`(max-width: ${DESKTOP_SMALL_MAX}px)`);
 
+function initDesktopSmallMenu() {
+  const header = document.querySelector('.main-header');
+  const button = document.querySelector('.main-header__menu-button');
+  const nav = document.querySelector('#site-nav');
 
-const slider = document.querySelector('.filters-form__slider');
-noUiSlider.create(slider, {
-  start: [0, 850],
-  connect: true,
-  range: {
-    'min': 0,
-    'max': 1000
+  if (!header || !button || !nav) {
+    return;
   }
-});
 
-const inputMin = document.getElementById('min-price');
-const inputMax = document.getElementById('max-price');
+  const closeMenu = () => {
+    header.classList.remove('main-header--menu-open');
+    button.setAttribute('aria-expanded', 'false');
+    const label = button.querySelector('.visually-hidden');
+    if (label) {
+      label.textContent = 'Открыть меню';
+    }
+  };
 
-slider.noUiSlider.on('update', (values) => {
-  inputMin.value = Math.round(values[0]);
-  inputMax.value = Math.round(values[1]);
-});
+  const openMenu = () => {
+    header.classList.add('main-header--menu-open');
+    button.setAttribute('aria-expanded', 'true');
+    const label = button.querySelector('.visually-hidden');
+    if (label) {
+      label.textContent = 'Закрыть меню';
+    }
+  };
 
+  const toggleMenu = () => {
+    if (!desktopSmallMedia.matches) {
+      return;
+    }
 
-inputMin.addEventListener('change', function() {
-  slider.noUiSlider.set([this.value || 0, null]); // только min при изменении
-});
-inputMax.addEventListener('change', function() {
-  slider.noUiSlider.set([null, this.value || 1000]); // только max при изменении
-});
+    if (header.classList.contains('main-header--menu-open')) {
+      closeMenu();
+      return;
+    }
 
+    openMenu();
+  };
 
-const select = document.querySelector('.catalog__sort-select');
-const wrapper = document.querySelector('.catalog__sort-wrapper');
-select.addEventListener('click', () => wrapper.classList.toggle('open'));
-select.addEventListener('blur', () => wrapper.classList.remove('open'));
+  button.addEventListener('click', toggleMenu);
+
+  desktopSmallMedia.addEventListener('change', () => {
+    closeMenu();
+  });
+}
+
+initDesktopSmallMenu();

@@ -4,32 +4,14 @@
 @import "./common/fonts.scss";
 @import "./common/global.scss";
 @import "./common/visually-hidden.scss";
-
-
-
 /* BLOCKS */
-@import "./blocks/main-header.scss";
 @import "./blocks/page.scss";
-@import "./blocks/navigation-main.scss";
-@import "./blocks/navigation-aside.scss";
-
 @import "./blocks/main.scss";
-@import "./blocks/promo.scss";
-@import "./blocks/slider-container.scss";
-@import "./blocks/slider.scss";
-@import "./blocks/button.scss";
-@import "./blocks/advantages.scss";
+@import "./blocks/main-header.scss";
+@import "./blocks/logo.scss";
+@import "./blocks/navigation-main.scss";
 @import "./blocks/title.scss";
-@import "./blocks/catalog.scss";
-@import "./blocks/filters-form.scss";
-@import "./blocks/milk-filter.scss";
-@import "./blocks/country-filter.scss";
-@import "./blocks/catalog-card.scss";
-@import "./blocks/pagination.scss";
-@import "./blocks/map.scss";
-@import "./blocks/footer.scss";
-@import "./blocks/socials.scss";
-@import "./blocks/navigation-footer";
-@import "./blocks/info.scss";
-@import "./blocks/contacts.scss";
-@import "./blocks/copyright.scss";
+@import "./blocks/link.scss";
+@import "./blocks/recommendations.scss";
+@import "./blocks/card.scss";
+@import "./blocks/about.scss";

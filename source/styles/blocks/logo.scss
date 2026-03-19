@@ -1,0 +1,13 @@
+.logo {
+  text-decoration: none;
+}
+
+.logo__parts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo__part {
+  display: block;
+}

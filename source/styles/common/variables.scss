@@ -1,21 +1,23 @@
 /* здесь используйте глобальные переменные */
-$font:  "Montserrat", "Arial", sans-serif;
+$font:  "Roboto", "Arial", sans-serif;
+$fontSecondary: "OpenSans", "Arial", sans-serif;
 
-/*Цвета*/
+/* Размеры */
+$desktopLarge: 1920px;
+$desktop: 1440px;
+$desktopSmall: 1160px;
+$tablet: 768px;
+$mobileLarge: 576px;
+$mobile: 390px;
 
-$light: #FFFFFF;
-$dark: #333333;
-$middle-dark: #BDBDBD;
+/* Цвета */
 
-$primary: #7859CF;
-$secondary: #F0EBFF;
-$primary-opacity: rgba(120, 89, 207, 0.25);
-$primary-light: #9070EC;
-$primary-darker: #593CAC;
+$light: #ffffff;
+$dark: #272a33;
+$middle-dark: #d5dfe9;
+$line: #eaeff4;
+$border: #e0e6ed;
+$card-bg: #eef3f8;
 
-$middle-dark-light: #E2E2E2;
-$middle-dark-lightest: #F8F8F8;
-
-$flat-white: #F3EBE1;
-$lavander-latte: #EAE6FC;
-$espresso: #E5E6E8;
+$primary: #ee753e;
+$iaAvailable: #4fcf36;

@@ -1,8 +1,9 @@
+.page {
+  height: 100%;
+}
+
 .page__body {
-  font-family: $font;
+  min-height: 100%;
   margin: 0;
   background-color: $light;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
 }

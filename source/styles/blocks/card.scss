@@ -1,0 +1,128 @@
+.card {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 30px;
+  border: 1px solid $border;
+  border-radius: 12px;
+  background-color: $light;
+}
+
+.card__image {
+  width: 220px;
+  height: 220px;
+  border-radius: 8px;
+  background-color: $card-bg;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.card__image--cable-9x21f {
+  background-image: url("../../images/cable-9x21f.jpg");
+}
+
+.card__image--belt-aaa717x1 {
+  background-image: url("../../images/belt-aaa717x1.jpg");
+}
+
+.card__image--cable-8x19s-nfc {
+  background-image: url("../../images/cable-8x19s-nfc.jpg");
+}
+
+.card__image--cable-8x19w-cwc {
+  background-image: url("../../images/cable-8x19w-cwc.jpg");
+}
+
+.card__content {
+  display: grid;
+  grid-template-rows: 1fr 26px 1fr;
+  gap: 10px;
+  padding: 31px 0;
+}
+
+.card__description {
+  margin: 0;
+  font-size: 18px;
+  font-family: $fontSecondary;
+}
+
+.card__is-available-wrapper {
+  font-family: $fontSecondary;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: $dark;
+}
+
+.card__icon {
+  width: 14px;
+  height: 14px;
+  border-radius: 8px;
+  position: relative;
+}
+
+.card__icon--is-available {
+  background-color: $iaAvailable;
+}
+
+.card__icon--not-available {
+  background-color: $primary;
+}
+
+.card__icon::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 3px;
+  width: 3px;
+  height: 6px;
+  border-right: 2px solid $light;
+  border-bottom: 2px solid $light;
+  transform: rotate(45deg);
+}
+
+.card__is-available-text {
+  font-size: 16px;
+}
+
+.card__link {
+  justify-self: start;
+  width: 159px;
+  padding: 8px 30px 12px;
+}
+
+@media (min-width: 360px) and (max-width: #{$tablet - 0.4px}) {
+  .card {
+    grid-template-columns: 1fr;
+    grid-template-rows: 170px auto;
+    gap: 16px;
+  }
+  .card__image {
+    width: 100%;
+    width: 170px;
+    height: 170px;
+  }
+  .card__content {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 10px;
+    padding: 10px;
+    height: 100%;
+  }
+
+  .card__description{
+    max-width: 150px;
+    min-height: 86px;
+    margin: 0 auto;
+    font-size: 16px;
+  }
+  .card__link {
+    justify-self: start;
+    font-size: 16px;
+    width: 150px;
+    margin-top: auto;
+    padding: 8px 31px 13px;// ссылка останется под текстом
+  }
+}
+

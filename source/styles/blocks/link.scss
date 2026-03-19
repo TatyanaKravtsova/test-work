@@ -1,0 +1,20 @@
+.link {
+  font-family: $fontSecondary;
+  background-color: $dark;
+  text-decoration: none;
+  color: $light;
+  font-size: 18px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.link:hover {
+  background-color: $middle-dark;
+}
+
+.link:focus-visible {
+  outline: 2px solid $primary;
+  outline-offset: 2px;
+}

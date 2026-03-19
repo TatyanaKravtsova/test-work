@@ -1,10 +1,18 @@
-.title{
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 700;
+.title {
+  @include heading-styles(36px, 28px);
   text-transform: uppercase;
-  color: $primary;
-  letter-spacing: 0.04em;
-  margin: 0;
-  padding-bottom: 4px;
+  line-height: 135%;
+}
+
+@media (max-width: $desktopSmall) {
+  .title {
+    @include heading-styles(30px, 36px);
+  }
+}
+
+
+@media (max-width: $tablet) {
+  .title {
+    @include heading-styles(20px, 36px);
+  }
 }
